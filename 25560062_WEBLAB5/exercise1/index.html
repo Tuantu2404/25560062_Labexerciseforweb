@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management - Client Web UI</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; background: #f4f6f9; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h2 { color: #1F4E79; }
+        .form-container, .filter-container { margin-bottom: 20px; padding: 15px; background: #fafafa; border: 1px solid #eee; border-radius: 5px; }
+        input, select, button { padding: 8px 12px; margin-right: 10px; margin-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #1F4E79; color: white; }
+        .btn-add { background: #28a745; color: white; border: none; cursor: pointer; }
+        .btn-edit { background: #ffc107; color: black; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px; }
+        .btn-delete { background: #d9534f; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px; }
+        .btn-save { background: #28a745; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px; }
+        .error-banner { background-color: #f8d7da; color: #721c24; padding: 12px; margin-bottom: 15px; border: 1px solid #f5c6cb; border-radius: 4px; display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Product Management (Client Web UI)</h2>
+
+        <!-- Khung hiển thị lỗi trực tiếp trên UI[cite: 8, 12] -->
+        <div id="errorBanner" class="error-banner"></div>
+
+        <!-- Form thêm sản phẩm mới -->
+        <div class="form-container">
+            <h3>Add New Product</h3>
+            <form id="productForm">
+                <input type="text" id="name" placeholder="Product name" required>
+                <input type="number" id="price" placeholder="Price (VND)" required>
+                <input type="text" id="category" placeholder="Category (e.g. Electronics)">
+                <button type="submit" class="btn-add">Add product</button>
+            </form>
+        </div>
+
+        <!-- Bộ lọc danh mục[cite: 8, 12] -->
+        <div class="filter-container">
+            <label for="categoryFilter"><b>Filter by Category:</b></label>
+            <select id="categoryFilter" onchange="loadProducts()">
+                <option value="All Categories">All Categories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Accessories">Accessories</option>
+            </select>
+        </div>
+
+        <!-- Bảng hiển thị sản phẩm -->
+        <table id="productTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Price (VND)</th>
+                    <th>Category</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Load dữ liệu bằng JavaScript -->
+            </tbody>
+        </table>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
